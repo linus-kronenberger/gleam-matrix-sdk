@@ -1,13 +1,23 @@
+import gleam/http
 import gleeunit
+import server
+import wisp/simulate
 
 pub fn main() -> Nil {
   gleeunit.main()
 }
 
-// gleeunit test functions end in `_test`
-pub fn hello_world_test() {
-  let name = "Joe"
-  let greeting = "Hello, " <> name <> "!"
+pub fn todo_prototype_removed_test() {
+  let response = server.handler(simulate.request(http.Get, "/todos"))
 
-  assert greeting == "Hello, Joe!"
+  assert response.status == 404
+}
+
+pub fn unrecognized_route_uses_matrix_error_format_test() {
+  let response =
+    server.handler(simulate.request(http.Get, "/_matrix/client/unbekannt"))
+
+  assert response.status == 404
+  assert simulate.read_body(response)
+    == "{\"errcode\":\"M_UNRECOGNIZED\",\"error\":\"Unrecognized request\"}"
 }
