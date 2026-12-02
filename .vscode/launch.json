@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Gleam: Server starten",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "gleam run",
+      "cwd": "${workspaceFolder}/server",
+      "env": {
+        "PATH": "/opt/homebrew/bin:/usr/local/bin:${env:PATH}"
+      }
+    }
+  ]
+}
